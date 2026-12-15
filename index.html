@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CareWell Hospital - meet our doctors, explore our services and book an appointment online." />
+  <title>CareWell Hospital – Book an Appointment</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== Header ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="logo"><span aria-hidden="true">🏥</span> CareWell <small>Hospital</small></a>
+      <button type="button" id="menu-btn" class="menu-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav">☰</button>
+      <nav id="nav" class="nav" aria-label="Main">
+        <a href="#services">Services</a>
+        <a href="#doctors">Doctors</a>
+        <a href="#book">Book</a>
+        <a href="#appointments">My Appointments <span id="appt-badge" class="badge" hidden>0</span></a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===== Hero ===== -->
+    <section id="home" class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <p class="eyebrow">Caring for you and your family</p>
+          <h1>Quality healthcare, <span>booked in minutes.</span></h1>
+          <p class="lead">Meet our specialists, explore our services and choose a time that suits you. No phone calls, no waiting in line.</p>
+          <div class="hero-actions">
+            <a href="#book" class="btn btn-primary">Book an Appointment</a>
+            <a href="#doctors" class="btn btn-outline">Meet Our Doctors</a>
+          </div>
+        </div>
+        <ul class="hero-stats" aria-label="Hospital highlights">
+          <li><strong>8</strong><span>Specialist doctors</span></li>
+          <li><strong>24/7</strong><span>Emergency care</span></li>
+          <li><strong>15+</strong><span>Years of service</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Services ===== -->
+    <section id="services" class="section">
+      <div class="container">
+        <h2 class="section-title">Our Services</h2>
+        <p class="section-sub">Comprehensive care under one roof.</p>
+        <div id="services-grid" class="services-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===== Doctors ===== -->
+    <section id="doctors" class="section alt">
+      <div class="container">
+        <h2 class="section-title">Our Doctors</h2>
+        <p class="section-sub">Experienced specialists you can trust.</p>
+
+        <div class="filters">
+          <div class="field grow">
+            <label for="doctor-search">Search by name</label>
+            <input type="search" id="doctor-search" placeholder="e.g. Dr. Mehta" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="specialty-filter">Specialty</label>
+            <select id="specialty-filter"></select>
+          </div>
+        </div>
+
+        <div id="doctors-grid" class="doctors-grid"></div>
+        <p id="no-doctors" class="empty-note" hidden>No doctors match your search.</p>
+      </div>
+    </section>
+
+    <!-- ===== Booking ===== -->
+    <section id="book" class="section">
+      <div class="container">
+        <h2 class="section-title">Book an Appointment</h2>
+        <p class="section-sub">Choose a doctor, pick a date and an available time.</p>
+
+        <form id="booking-form" class="booking card" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="doctor-select">Doctor *</label>
+              <select id="doctor-select" required></select>
+              <p class="error" id="err-doctor"></p>
+            </div>
+            <div class="field">
+              <label for="date-input">Date *</label>
+              <input type="date" id="date-input" required />
+              <p class="error" id="err-date"></p>
+            </div>
+          </div>
+
+          <p id="availability-note" class="availability-note"></p>
+
+          <fieldset class="slots-box">
+            <legend>Available times *</legend>
+            <div id="slots" class="slots"><p class="muted">Select a doctor and date to see available times.</p></div>
+            <p class="error" id="err-time"></p>
+          </fieldset>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="name-input">Full name *</label>
+              <input type="text" id="name-input" placeholder="Your full name" autocomplete="name" required />
+              <p class="error" id="err-name"></p>
+            </div>
+            <div class="field">
+              <label for="phone-input">Phone number *</label>
+              <input type="tel" id="phone-input" placeholder="e.g. 9876543210" autocomplete="tel" required />
+              <p class="error" id="err-phone"></p>
+            </div>
+            <div class="field">
+              <label for="email-input">Email *</label>
+              <input type="email" id="email-input" placeholder="you@example.com" autocomplete="email" required />
+              <p class="error" id="err-email"></p>
+            </div>
+            <div class="field">
+              <label for="age-input">Age *</label>
+              <input type="number" id="age-input" min="0" max="120" placeholder="Years" required />
+              <p class="error" id="err-age"></p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="reason-input">Reason for visit <span class="muted">(optional)</span></label>
+            <textarea id="reason-input" rows="3" maxlength="300" placeholder="Briefly describe your symptoms or reason for the visit"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Confirm Appointment</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===== My appointments ===== -->
+    <section id="appointments" class="section alt">
+      <div class="container">
+        <h2 class="section-title">My Appointments</h2>
+        <p class="section-sub">Appointments booked on this device. You can cancel them here.</p>
+        <div id="appointments-list" class="appointments-list"></div>
+      </div>
+    </section>
+
+    <!-- ===== Contact ===== -->
+    <section id="contact" class="section">
+      <div class="container contact-grid">
+        <div class="card contact-card"><span aria-hidden="true">📍</span><h3>Address</h3><p>12 Health Avenue, Green Park<br />Your City 400001</p></div>
+        <div class="card contact-card"><span aria-hidden="true">📞</span><h3>Phone</h3><p>Reception: +00 123 456 7890<br />Emergency: 24/7 on 112</p></div>
+        <div class="card contact-card"><span aria-hidden="true">🕘</span><h3>Opening hours</h3><p>Mon – Fri: 9:00 AM – 5:00 PM<br />Sat: 9:00 AM – 1:00 PM</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> CareWell Hospital. Demo website – appointments are stored only in your browser.</p>
+    </div>
+  </footer>
+
+  <!-- ===== Confirmation modal ===== -->
+  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-box">
+      <div class="modal-icon" aria-hidden="true">✅</div>
+      <h2 id="modal-title">Appointment confirmed!</h2>
+      <dl id="modal-details" class="modal-details"></dl>
+      <button type="button" id="modal-close" class="btn btn-primary btn-block">Done</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
